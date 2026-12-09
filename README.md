@@ -45,8 +45,8 @@ utils/
   supabase/              # Supabase client configuration
   language/              # Localization context
 styles/                  # Global styles
-YuserPayApp/             # React Native experiment
-YuserPayAppNew/          # React Native experiment
+YuserPayApp/             # Incomplete historical React Native dependency experiment
+YuserPayAppNew/          # Incomplete historical React Native dependency experiment
 ```
 
 ## Project status
@@ -55,13 +55,24 @@ This is a development prototype, not a licensed or production-ready financial se
 
 ## Development notes
 
-The main source is in the repository root. The repository also contains two React Native experiment directories. A complete reproducible build procedure has not yet been verified. Some source files reference Figma assets and configured backend services. Review dependencies, assets, backend permissions and environment configuration before attempting to run or deploy the application.
+The root is the intended React web application. Node.js 20+ is required. From the repository root:
+
+```bash
+npm install
+npm run dev
+```
+
+To attempt a production build, run `npm run build`. The Vite entry point, package manifest and Tailwind setup have been added; the dependency install and build have not yet been independently verified. The old root lockfile was empty and has been removed; `npm install` will generate a new one. The two React Native experiment directories do not contain a complete mobile app and are not runnable as standalone projects.
+
+The original Figma image exports are not included. A Vite resolver uses a clearly marked placeholder until the original PNG exports are placed under `assets/figma/` using their original hashed filenames. The four identified references are `79da1575f8630e6f1789d79185d637cc62f30673.png`, `4e0b85f433b22c71d42bbe08820fea807b479155.png`, `92df0405395e63a6335f03364fc7879f4a1e1076.png`, and `7289e0890a545d135cad8b6480c77bdce1654320.png`.
+
+The existing Supabase and Firebase integration is unchanged. Authentication, API endpoints and payment flows require working test backend services; access controls have not been verified.
 
 Never use real financial information or production credentials in a demonstration.
 
 ## Future development
 
-- Establish a reproducible application build.
+- Verify dependency installation and the production build; commit a generated lockfile.
 - Validate payment integration and transaction security.
 - Explore temporary wallet lifecycle and balance refund workflows for visitors.
 - Extend multilingual and accessibility support.
